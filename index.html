@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Guion de Vida</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>🎬 Mi Guion de Vida</h1>
+        <p>Diseña el Plan Maestro de tu Historia</p>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+            <h2>👤 Tu Protagonista</h2>
+            <div class="input-group">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" value="Luis">
+            </div>
+            <div class="input-group">
+                <label for="edad">Edad:</label>
+                <input type="number" id="edad" value="18">
+            </div>
+            <div class="input-group">
+                <label for="rol">Rol Principal:</label>
+                <input type="text" id="rol" value="Estudiante">
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>✨ El Horizonte</h2>
+            <div class="input-group">
+                <label>Tu Brújula Emocional:</label>
+                <div class="emociones">
+                    <button class="emotion-btn active">Feliz</button>
+                    <button class="emotion-btn">Motivado</button>
+                    <button class="emotion-btn">Esperanzado</button>
+                    <button class="emotion-btn">Enfocado</button>
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="vision">El Destino Final:</label>
+                <textarea id="vision" placeholder="Describe tu visión ideal de vida..."></textarea>
+            </div>
+            <div class="input-group">
+                <label for="cita">Cita de la Travesía (Frase Motivacional):</label>
+                <input type="text" id="cita" value="El futuro pertenece a quienes creen en la belleza de sus sueños.">
+            </div>
+        </section>
+
+        <section class="card music-section">
+            <h2>🎶 Banda Sonora de la Escena</h2>
+
+            <div class="input-group">
+                <label>Selecciona un Ambiente Musical:</label>
+                <div class="music-buttons">
+                    <button class="action-btn-music" data-genre="Relajante" onclick="playMusic('Relajante')">
+                        Relajante 🧘
+                    </button>
+                    <button class="action-btn-music" data-genre="Concentracion" onclick="playMusic('Concentracion')">
+                        Concentración 🧠
+                    </button>
+                    <button class="action-btn-music" data-genre="Feliz" onclick="playMusic('Feliz')">
+                        Feliz 🥳
+                    </button>
+                    <button class="action-btn-music" data-genre="RockLoco" onclick="playMusic('RockLoco')">
+                        Rock/Loco 🤘
+                    </button>
+                </div>
+            </div>
+
+            <div id="ambiente-inspiracional" class="ambiente-box">
+                <p id="placeholder-text">Selecciona un botón para cargar la banda sonora de tu escena.</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🎯 Los Actos de la Historia</h2>
+            <div id="metas-container">
+            </div>
+            <button id="add-acto-btn" class="action-btn yellow-btn">Agregar Nuevo Acto</button>
+        </section>
+
+    </main>
+
+    <section id="reporte-final" class="card" style="margin-top: 30px; display: none;">
+        <h2>🎥 Tu Película de Vida</h2>
+
+        <div class="reporte-grid">
+
+            <div class="reporte-protagonista">
+                <h3>👤 Protagonista</h3>
+                <p><strong>Nombre:</strong> <span id="resumen-nombre">--</span>, <span id="resumen-edad">--</span> años
+                </p>
+                <p><strong>Profesión/Rol:</strong> <span id="resumen-rol">--</span></p>
+                <p><strong>Estado emocional:</strong> <span id="resumen-emocion">--</span></p>
+            </div>
+
+            <div class="reporte-viaje">
+                <h3>🎯 El Viaje de las Metas</h3>
+                <div id="resumen-metas">
+                </div>
+            </div>
+        </div>
+
+        <div class="reporte-vision">
+            <h3>✨ La Visión</h3>
+            <p id="resumen-vision-texto">...</p>
+        </div>
+
+        <div class="reporte-tablero">
+            <h3>🖼️ Tablero de Visión Seleccionado</h3>
+            <div id="resumen-tablero-vision" class="tablero-content">
+            </div>
+        </div>
+
+        <div class="reporte-frase">
+            <h3 class="frase-guia">❝ Frase que Guía el Camino ❞</h3>
+            <p id="resumen-frase-texto">...</p>
+        </div>
+    </section>
+
+    <footer class="footer-actions">
+        <button id="vision-board-btn" class="btn primary">🖼️ Tablero de Visión</button>
+        <button id="crear-guion-btn" class="btn primary">📝 Crear Mi Guion</button>
+        <!--  <button id="guardar-pdf-btn" class="btn secondary">⬇️ Guardar como PDF</button> -->
+        <!-- <button class="btn secondary">📤 Cargar Proyecto</button> -->
+    </footer>
+
+    <input type="file" id="image-upload" accept="image/*" multiple style="display: none;">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
